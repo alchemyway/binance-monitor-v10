@@ -18,13 +18,21 @@
 ## 项目结构
 binance-monitor-v10/
 ├── binance_ws_monitor_v10.py     # 主监控脚本
+
 ├── dashboard.py                  # Streamlit仪表盘
+
 ├── docker-compose.yml            # Docker部署配置
+
 ├── Dockerfile                    # Docker构建文件
+
 ├── requirements.txt              # 依赖列表
+
 ├── .env.example                  # 环境变量模板
+
 ├── config.json                   # 配置（Dashboard可修改）
+
 ├── alerts.db                     # SQLite数据库（自动生成）
+
 └── alerts_data/                  # Funding图表存储目录
 
 
