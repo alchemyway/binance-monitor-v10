@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: binance-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: binance_alerts
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  monitor:
+    build: .
+    container_name: binance-monitor
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_URL: postgresql://postgres:postgres123@postgres:5432/binance_alerts
+      USE_POSTGRES: "true"
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      DISCORD_WEBHOOK_URL: ${DISCORD_WEBHOOK_URL}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL}
+    volumes:
+      - ./config.json:/app/config.json
+      - ./alerts_data:/app/alerts_data
+    command: python binance_ws_monitor_v10.py
+
+  dashboard:
+    build: .
+    container_name: binance-dashboard
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - monitor
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./config.json:/app/config.json
+    command: streamlit run dashboard.py --server.port=8501 --server.address=0.0.0.0 --server.headless=true
+
+volumes:
+  postgres_data:

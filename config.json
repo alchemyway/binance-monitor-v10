@@ -1,0 +1,29 @@
+{
+ "MONITORED_SYMBOLS": [
+ "BTCUSDT",
+ "ETHUSDT",
+ "SOLUSDT",
+ "XRPUSDT",
+ "DOGEUSDT",
+ "BNBUSDT",
+ "1000PEPEUSDT"
+ ],
+ "MIN_SIGNAL_SCORE": 65,
+ "USE_POSTGRES": false,
+ "TELEGRAM_BOT_TOKEN": "",
+ "TELEGRAM_CHAT_ID": "",
+ "DISCORD_WEBHOOK_URL": "",
+ "SLACK_WEBHOOK_URL": "",
+ "WECHAT_WEBHOOK_URL": "",
+ "ENABLE_SOUND_ALERT": true,
+ "FUNDING_CHART_DAYS": 7,
+ "ENABLE_DAILY_REPORT": true,
+ "DAILY_REPORT_HOUR": 0,
+ "FILTER_RULES": {
+ "min_price_change": 2.5,
+ "min_funding_abs": 0.0002,
+ "min_oi_change": 15.0,
+ "taker_buy_min": 0.55,
+ "require_top_ls_extreme": false
+ }
+}
