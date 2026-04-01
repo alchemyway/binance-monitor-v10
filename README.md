@@ -16,7 +16,8 @@
 - Docker一键部署
 
 ## 项目结构
-binance-monitor-v10/
+binance-monitor-v10
+
 ├── binance_ws_monitor_v10.py     # 主监控脚本
 
 ├── dashboard.py                  # Streamlit仪表盘
